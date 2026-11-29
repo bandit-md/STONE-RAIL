@@ -1,0 +1,11 @@
+project_id = "stone-rail"
+[api]
+schemas = ["public"]
+[db]
+major_version = 17
+[auth]
+site_url = "http://localhost:4173"
+jwt_expiry = 3600
+minimum_password_length = 12
+[auth.email]
+enable_confirmations = true

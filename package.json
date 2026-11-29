@@ -1,0 +1,27 @@
+{
+  "name": "stone-rail",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "node scripts/guard.mjs",
+    "test": "sh scripts/test.sh tests/unit",
+    "test:db": "sh scripts/test.sh tests/db tests/integration",
+    "test:e2e": "sh scripts/test.sh tests/e2e",
+    "build": "node apps/web/build.mjs && node scripts/check-worker.mjs && node scripts/guard.mjs --require-dist",
+    "preview": "node scripts/serve.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run test:db && npm run build && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "tsx": "4.23.12",
+    "typescript": "6.0.3",
+    "zod": "3.25.76"
+  }
+}
