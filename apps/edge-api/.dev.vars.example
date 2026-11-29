@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit the copy.
+SUPABASE_SERVICE_ROLE_KEY=
+# at least 32 characters; leave empty to disable ingestion
+INGEST_SECRET=
+# only used when SIMULATION_ADAPTER=rpc
+SOLANA_RPC_URL=

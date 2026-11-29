@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@stone-rail/shared": ["./packages/shared/src/index.ts"],
+      "@stone-rail/chain-adapter": ["./packages/chain-adapter/src/index.ts"],
+      "@stone-rail/agent-gateway": ["./packages/agent-gateway/src/index.ts"],
+      "@stone-rail/ui": ["./packages/ui/src/index.tsx"]
+    }
+  },
+  "include": ["apps/*/src", "packages/*/src", "tests"]
+}
