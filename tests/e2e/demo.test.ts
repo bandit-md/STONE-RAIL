@@ -33,8 +33,10 @@ describe("demo", () => {
     await nav(page, "Approvals");
     await page.getByText("owner approval required").waitFor();
     await page.getByTestId("role").selectOption("admin");
+    await page.getByText("role: admin").waitFor();
     assert.ok(await page.getByRole("button", { name: "Approve" }).isDisabled(), "admin cannot approve above the owner threshold");
     await page.getByTestId("role").selectOption("owner");
+    await page.getByText("role: owner").waitFor();
     await shot(page, "approvals");
     await page.getByRole("button", { name: "Approve" }).click();
     await status(page, /Nothing was executed/);
