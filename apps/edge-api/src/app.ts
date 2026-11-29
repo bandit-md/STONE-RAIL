@@ -13,7 +13,7 @@ type Handler = (c: Ctx) => Promise<Response>;
 
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
-interface Schema<T> { safeParse(v: unknown): { success: true; data: T } | { success: false; error: { issues: { path: (string | number)[]; message: string }[] } } }
+interface Schema<T> { safeParse(v: unknown): { success: true; data: T } | { success: false; error: { issues: { path: PropertyKey[]; message: string }[] } } }
 async function body<T>(req: Request, schema: Schema<T>): Promise<T> {
   if (!req.headers.get("content-type")?.startsWith("application/json")) throw new ApiError(415, "unsupported_media_type", "send application/json");
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY) throw new ApiError(413, "too_large", "request body too large");
@@ -30,7 +30,7 @@ async function body<T>(req: Request, schema: Schema<T>): Promise<T> {
   let raw: unknown;
   try { raw = JSON.parse(await new Blob(chunks as BlobPart[]).text()); } catch { throw new ApiError(400, "invalid_json", "body is not valid JSON"); }
   const r = schema.safeParse(raw);
-  if (!r.success) throw new ApiError(400, "invalid_request", r.error.issues.map((i) => `${i.path.join(".") || "body"}: ${i.message}`).join("; "));
+  if (!r.success) throw new ApiError(400, "invalid_request", r.error.issues.map((i) => `${i.path.map(String).join(".") || "body"}: ${i.message}`).join("; "));
   return r.data;
 }
 
