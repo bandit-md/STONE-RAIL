@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-Browser ──> Cloudflare Pages (static)
+Browser ──> Cloudflare static assets
    │  sign-in ──> Supabase Auth
    └─ API ──> Cloudflare Worker ──> Supabase PostgREST /rpc ──> Postgres (RLS + functions)
 External agent ──> Worker ──┘            └──> Solana RPC (read and simulate only)

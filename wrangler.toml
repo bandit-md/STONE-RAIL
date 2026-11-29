@@ -1,0 +1,11 @@
+# Web console: static assets on Cloudflare Workers. `npx wrangler deploy` from the repository root.
+# The API Worker is separate: apps/edge-api/wrangler.toml.
+name = "stone-rail"
+compatibility_date = "2026-06-01"
+
+[build]
+command = "node apps/web/build.mjs"
+
+[assets]
+directory = "apps/web/dist"
+not_found_handling = "single-page-application"

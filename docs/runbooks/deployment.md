@@ -15,8 +15,12 @@ Use separate Supabase projects and Cloudflare environments for staging and produ
 3. `npx wrangler deploy --env staging`.
 4. For real devnet simulation set `SIMULATION_ADAPTER = "rpc"`.
 
-## Pages
-Build command `pnpm install && pnpm build`, output `apps/web/dist`, variables as in `.env.example`.
+## Web console
+Workers Builds (Git integration): root directory `/`, no build command needed, deploy command `npx wrangler deploy`. The root `wrangler.toml` builds the console and uploads `apps/web/dist`. Its `name` should match the Cloudflare project. Set the production branch to one that contains the code.
+
+For a connected (not demo-only) console, set the variables in `.env.example` as **build** variables.
+
+Pages also works: build command `pnpm install && pnpm build`, output `apps/web/dist`.
 
 ## Staging acceptance checklist
 - [ ] `GET /api/health` returns `execution_enabled:false`
@@ -29,6 +33,6 @@ Build command `pnpm install && pnpm build`, output `apps/web/dist`, variables as
 - [ ] Owner sign-off recorded before production
 
 ## Rollback
-- Pages: roll back to the previous deployment in the dashboard.
+- Web console: roll back to the previous deployment in the dashboard.
 - Worker: `npx wrangler rollback --env <env>`.
 - Database: migrations are forward-only. Back up before pushing; fix with a new migration, or restore the backup.

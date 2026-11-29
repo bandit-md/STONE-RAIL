@@ -1,4 +1,4 @@
-// Static build for Cloudflare Pages. Only PUBLIC values may reach the bundle.
+// Static build for Cloudflare (Workers static assets or Pages). Only PUBLIC values may reach the bundle.
 import { build } from "esbuild";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -34,5 +34,4 @@ await writeFile(`${out}/_headers`, `/*
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 `);
-await writeFile(`${out}/_redirects`, "/* /index.html 200\n");
 console.log(`built ${out} (${env.environment}${set ? ", connected" : ", demo only"})`);

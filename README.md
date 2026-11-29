@@ -8,7 +8,7 @@ Multi-tenant control plane for Solana-facing AI agents and MEV research: workspa
 
 | Path | Contents |
 | --- | --- |
-| `apps/web` | React console and public showcase (static build for Cloudflare Pages) |
+| `apps/web` | React console and public showcase (static build for Cloudflare) |
 | `apps/edge-api` | Cloudflare Worker API |
 | `packages/shared` | Domain types, Zod schemas, hashing, scoring, redaction |
 | `packages/chain-adapter` | Read-only Solana RPC, unsigned transaction inspection, simulators |

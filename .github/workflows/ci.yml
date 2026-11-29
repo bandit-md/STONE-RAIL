@@ -24,6 +24,16 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - run: pnpm audit --audit-level high
+  cloudflare:
+    # Mirrors the Cloudflare Git build: plain npm install, then wrangler from the repository root.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-package-lock
+      - run: npx -y wrangler@4.169.1 deploy --dry-run
   secrets:
     runs-on: ubuntu-latest
     steps:
